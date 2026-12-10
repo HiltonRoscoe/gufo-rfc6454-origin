@@ -1,0 +1,91 @@
+@prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/origin#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/origin#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-The Web Origin Concept spine examples"@en ;
+    rdfs:comment """
+        Examples for the spine. One host publication, the grammar it defines,
+        three tuple origins, one globally unique origin, and one URI.
+        Citation individuals are markup:ReferencedPublication.
+        This module does not import a cited ontology.
+        RFC 3986 and RFC 5234 are imports of the spine, not citation individuals.
+    """@en .
+
+origin:rfc6454 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 6454"@en ;
+    rdfs:comment "December 2011. The host publication of the web origin concept. The modeled edition is this same document. No erratum is in force."@en ;
+    markup:defines origin:originSyntax .
+
+origin:originSyntax a origin:OriginSyntax ;
+    rdfs:label "origin header grammar"@en ;
+    rdfs:comment "The one rule-set RFC 6454 states for a serialized origin and the Origin header field. An abstract individual of the origin syntax, and therefore a formal language. It is not the ABNF notation."@en .
+
+origin:exampleHttp a uri:URI ;
+    rdfs:label "sample hierarchical URI"@en ;
+    rdfs:comment "One imported URI individual. Its origin is the tuple for scheme http, host example.com, and port 80."@en ;
+    origin:hasOrigin origin:exampleCom80 .
+
+origin:exampleCom80 a origin:TupleOrigin ;
+    rdfs:label "example.com port 80"@en ;
+    rdfs:comment "A tuple origin used by the examples of same scheme, host, and port."@en ;
+    origin:scheme "http"^^xsd:string ;
+    origin:host "example.com"^^xsd:string ;
+    origin:port "80"^^xsd:positiveInteger ;
+    cov:clauseNumber "3.2.1" .
+
+origin:exampleCom8080 a origin:TupleOrigin ;
+    rdfs:label "example.com port 8080"@en ;
+    rdfs:comment "A tuple origin that shares scheme and host with exampleCom80 and differs in port."@en ;
+    origin:scheme "http"^^xsd:string ;
+    origin:host "example.com"^^xsd:string ;
+    origin:port "8080"^^xsd:positiveInteger .
+
+origin:exampleHttps a origin:TupleOrigin ;
+    rdfs:label "example.com https"@en ;
+    rdfs:comment "A tuple origin whose scheme differs from exampleCom80."@en ;
+    origin:scheme "https"^^xsd:string ;
+    origin:host "example.com"^^xsd:string ;
+    origin:port "443"^^xsd:positiveInteger .
+
+origin:freshOrigin a origin:GloballyUniqueOrigin ;
+    rdfs:label "fresh origin"@en ;
+    rdfs:comment "One globally unique origin. It is not a tuple and not a URI."@en .
+
+origin:rfc20 a markup:ReferencedPublication ;
+    rdfs:label "RFC 20"@en ;
+    rdfs:comment "Cited edition: ASCII, October 1969. No ontology models that edition. Citation only."@en .
+
+origin:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "Cited edition: BCP 14, March 1997. The keyword convention is not a class. Citation only."@en .
+
+origin:rfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    rdfs:comment "Cited edition: HTTP/1.1, June 1999. The role words and the HTTP message stay in that edition. Citation only."@en .
+
+origin:rfc3864 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3864"@en ;
+    rdfs:comment "Cited edition: registration procedures for message header fields, BCP 90, September 2004. Citation only."@en .
+
+origin:rfc4790 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4790"@en ;
+    rdfs:comment "Cited edition: collation registry, March 2007. The case-map used on a host is not a class here. Citation only."@en .
+
+origin:rfc5890 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5890"@en ;
+    rdfs:comment "Cited edition: IDNA definitions, August 2010. No ontology models that edition. Citation only. Not an import."@en .
+
+origin:rfc5891 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5891"@en ;
+    rdfs:comment "Cited edition: IDNA protocol, August 2010. No ontology models that edition. Citation only. Not an import."@en .
+
+origin:unicode60 a markup:ReferencedPublication ;
+    rdfs:label "Unicode 6.0.0"@en ;
+    rdfs:comment "Cited edition: The Unicode Standard, Version 6.0.0, 2011. No ontology models that edition. Citation only."@en .

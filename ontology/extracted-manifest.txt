@@ -1,0 +1,53 @@
+FILE references/rfc6454.txt
+SECTIONS
+1		Introduction
+2		Conventions
+2.1	2	Conformance Criteria
+2.2	2	Syntax Notation
+2.3	2	Terminology
+3		Principles of the Same-Origin Policy
+3.1	3	Trust
+3.1.1	3.1	Pitfalls
+3.2	3	Origin
+3.2.1	3.2	Examples
+3.3	3	Authority
+3.3.1	3.3	Pitfalls
+3.4	3	Policy
+3.4.1	3.4	Object Access
+3.4.2	3.4	Network Access
+3.4.3	3.4	Pitfalls
+3.5	3	Conclusion
+4		Origin of a URI
+5		Comparing Origins
+6		Serializing Origins
+6.1	6	Unicode Serialization of an Origin
+6.2	6	ASCII Serialization of an Origin
+7		The HTTP Origin Header Field
+7.1	7	Syntax
+7.2	7	Semantics
+7.3	7	User Agent Requirements
+8		Security Considerations
+8.1	8	Reliance on DNS
+8.2	8	Divergent Units of Isolation
+8.3	8	Ambient Authority
+8.4	8	IDNA Dependency and Migration
+9		IANA Considerations
+10		References
+10.1	10	Normative References
+10.2	10	Informative References
+PRODUCTIONS
+PROVISIONS
+2.1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC2119].
+2.1	MUST	Requirements phrased in the imperative as part of algorithms (such as "strip any leading space characters" or "return false and abort these steps") are to be interpreted with the meaning of the key word ("MUST", "SHOULD", "MAY", etc.) used in introducing the algorithm.
+2.2	SHOULD	OWS SHOULD either not be produced or be produced as a single SP.
+2.2	SHOULD	Multiple OWS octets that occur within field-content SHOULD either be replaced with a single SP or transformed to all SP octets (each octet other than SP replaced with SP) before interpreting the field value or forwarding the message downstream.
+4	MAY	If uri-scheme is "file", the implementation MAY return an implementation-defined value.
+7.2	MAY	If one of those scripts causes the user agent to issue an HTTP request, the user agent MAY use the Origin header field to inform the server of the security context in which the script was executing when it caused the user agent to issue the request.
+7.2	MAY	In those cases, the user agent MAY list all the origins in the Origin header field.
+7.2	MAY	For example, if the HTTP request was initially issued by one origin but then later Barth Standards Track [Page 13] RFC 6454 The Web Origin Concept December 2011 redirected by another origin, the user agent MAY inform the server that two origins were involved in causing the user agent to issue the request.
+7.3	MAY	The user agent MAY include an Origin header field in any HTTP request.
+7.3	MUST NOT	The user agent MUST NOT include more than one Origin header field in any HTTP request.
+7.3	MUST	Whenever a user agent issues an HTTP request from a "privacy- sensitive" context, the user agent MUST send the value "null" in the Origin header field.
+7.3	MUST	When generating an Origin header field, the user agent MUST meet the following requirements: o Each of the serialized-origin productions in the grammar MUST be the ascii-serialization of an origin.
+7.3	MUST NOT	In particular, if the user agent would generate two consecutive serialized-origins, the user agent MUST NOT generate the second one.
+8.2	RECOMMENDED	This practice is problematic for a number of reasons and is NOT RECOMMENDED: 1.
