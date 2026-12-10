@@ -1,0 +1,148 @@
+@prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/origin#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-The Web Origin Concept competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, the URI ontology, and the ABNF language. A tuple origin is an abstract individual. The grammar is a formal language. A tuple origin is not an object, not a URI, and not a globally unique origin. Two tuple origins with different ports are different individuals."@en .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/origin#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/origin#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-imports-uri> a cq:Question ;
+    cq:id "imports-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/origin#> owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-imports-abnf> a cq:Question ;
+    cq:id "imports-abnf" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/origin#> owl:imports <https://hiltonroscoe.com/ns/gufo/abnf#language> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-tuple-is-abstract> a cq:Question ;
+    cq:id "tuple-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX origin: <https://hiltonroscoe.com/ns/gufo/origin#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { origin:exampleCom80 a gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-grammar-is-language> a cq:Question ;
+    cq:id "grammar-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX origin: <https://hiltonroscoe.com/ns/gufo/origin#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { origin:originSyntax a markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-uri-has-origin> a cq:Question ;
+    cq:id "uri-has-origin" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX origin: <https://hiltonroscoe.com/ns/gufo/origin#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK { origin:exampleHttp a uri:URI ; origin:hasOrigin origin:exampleCom80 }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-ports-differ> a cq:Question ;
+    cq:id "different-ports-are-not-the-same" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        origin:exampleCom80 owl:sameAs origin:exampleCom8080 .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-origin-disjoint-syntax> a cq:Question ;
+    cq:id "origin-disjoint-from-syntax" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left origin:Origin ;
+    cq:right origin:OriginSyntax .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-origin-disjoint-uri> a cq:Question ;
+    cq:id "origin-disjoint-from-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left origin:Origin ;
+    cq:right uri:URI .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-tuple-disjoint-unique> a cq:Question ;
+    cq:id "tuple-disjoint-from-unique" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left origin:TupleOrigin ;
+    cq:right origin:GloballyUniqueOrigin .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-origin-is-not-an-object> a cq:Question ;
+    cq:id "origin-is-not-an-object" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        origin:exampleCom80 a gufo:Object .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-unique-is-not-a-tuple> a cq:Question ;
+    cq:id "unique-is-not-a-tuple" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+        origin:freshOrigin a origin:TupleOrigin .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/origin#cq-origin-is-not-a-uri> a cq:Question ;
+    cq:id "origin-is-not-a-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        origin:exampleCom80 a uri:URI .
+        """ .

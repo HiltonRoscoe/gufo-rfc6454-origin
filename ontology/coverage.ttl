@@ -1,0 +1,149 @@
+@prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/origin#coverage> a owl:Ontology ;
+    dc:title "gUFO-The Web Origin Concept clause coverage"@en ;
+    rdfs:comment "One registry entry per leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+origin:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The introduction bounds the document and leaves application-specific isolation to other specifications. It defines no class."@en .
+
+origin:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause adopts the BCP 14 keyword convention and gives an imperative step inside an algorithm the force of the keyword that introduces the algorithm. The convention is not a class of an origin, and the steps are a procedure OWL 2 DL does not state."@en .
+
+origin:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy origin:OriginSyntax .
+
+origin:Coverage-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy origin:GloballyUniqueOrigin .
+
+origin:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Trust here is a document's reliance on the integrity or confidentiality of a URI. The URI is the imported uri:URI class. Trust is not a second class beside the origin that groups those URIs."@en .
+
+origin:Coverage-3-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The pitfall advises keeping a trust distinction visible in the URI scheme. It adds no class."@en .
+
+origin:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy origin:Origin .
+
+origin:Coverage-3-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy origin:exampleCom80 .
+
+origin:Coverage-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Authority in the security sense is how much of an origin's privilege a resource receives, chosen by media type. Media types are not classes of this ontology. The origin they are granted from is origin:Origin."@en .
+
+origin:Coverage-3-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The pitfall warns against granting that authority without regard to media type, and against treating a sniffed type as a different type. It adds no class."@en .
+
+origin:Coverage-3-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Object access is allowed between two URIs when their origins are the same, with exceptions stated by other specifications. Sameness is the comparison encoded for clause 5. This leaf adds no class."@en .
+
+origin:Coverage-3-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Network access distinguishes reading another origin, using some foreign resources, and sending to another origin. Those permissions belong to other specifications. This leaf adds no class."@en .
+
+origin:Coverage-3-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The pitfall says a privilege granted to one resource in an origin is available to the other resources of that origin. The isolation unit is origin:Origin. The pitfall adds no class."@en .
+
+origin:Coverage-3-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The conclusion restates the grouping of URIs into origins and the split between resources that carry an origin's authority and resources that do not. Those statements are clauses 3.2 and 3.3. This leaf adds no class."@en .
+
+origin:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Computing an origin walks a URI's scheme, host, and port, may mint a fresh globally unique value, and for the file scheme may return an implementation-defined value. OWL 2 DL does not state that procedure. The result kinds are origin:TupleOrigin and origin:GloballyUniqueOrigin, and the relation is origin:hasOrigin."@en .
+
+origin:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "encoded" ;
+    cov:addressedBy origin:TupleOrigin .
+
+origin:Coverage-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Unicode serialization builds a string from the scheme, U-labels in place of A-labels, and a non-default port, or a null token when the origin is not a triple. That construction, including the IDNA label mapping, is a character procedure. OWL 2 DL does not state it."@en .
+
+origin:Coverage-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ASCII serialization builds a string from the scheme, the host as stored, and a non-default port, or a null token when the origin is not a triple. OWL 2 DL does not state that character construction."@en .
+
+origin:Coverage-7-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy origin:OriginSyntax .
+
+origin:Coverage-7-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The header, when present, names the origins that caused a request, as defined by the API that triggered the request. The triggering API is outside this document. The field's grammar is origin:OriginSyntax. This leaf adds no further class."@en .
+
+origin:Coverage-7-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The requirements limit an HTTP request to one Origin field, force a null token from a privacy-sensitive context this document does not define, and require each serialized token to be the ASCII serialization of a distinct origin. An HTTP request is the cited June 1999 message, which this spine does not import, and the serialization is a character procedure OWL 2 DL does not state."@en .
+
+origin:Coverage-8-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The consideration says DNS compromise can defeat isolation for schemes that use DNS naming, and that distinct schemes keep that compromise from crossing origins. It adds no class."@en .
+
+origin:Coverage-8-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The consideration rejects a registry-controlled domain as a substitute isolation unit. The unit remains the scheme, host, and port of origin:TupleOrigin. It adds no class."@en .
+
+origin:Coverage-8-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The consideration names ambient authority: privilege follows the URI's origin rather than the objects the content can designate. The origin is origin:Origin. The consideration adds no class."@en .
+
+origin:Coverage-8-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The consideration says a change of IDNA algorithm can move a host from one tuple origin to another. IDNA2003 and IDNA2008 are cited editions, and this spine does not import an IDNA ontology. The migration is not a class."@en .
+
+origin:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section records an IANA registration of the header name Origin for HTTP. The registration action is not a class. The field's grammar is origin:OriginSyntax."@en .
+
+origin:Coverage-10-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section lists the normative editions this ontology cites or imports. Each cited edition is a referenced-publication individual in the example module. The list adds no class."@en .
+
+origin:Coverage-10-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The informative bibliography names documents that are not incorporated as axioms. It adds no class."@en .

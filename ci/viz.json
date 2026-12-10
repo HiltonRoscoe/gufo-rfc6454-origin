@@ -1,0 +1,6 @@
+{
+  "title": "The Web Origin Concept",
+  "modules": {
+    "foundational": "foundational.ttl"
+  }
+}

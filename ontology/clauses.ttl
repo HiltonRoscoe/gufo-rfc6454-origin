@@ -1,0 +1,149 @@
+@prefix origin: <https://hiltonroscoe.com/ns/gufo/origin#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/origin#clauses> a owl:Ontology ;
+    dc:title "gUFO-The Web Origin Concept clause manifest"@en ;
+    rdfs:comment "Leaf clauses of RFC 6454. A section opening is a leaf when it states a normative definition. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+origin:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+origin:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ; cov:clauseTitle "Conformance Criteria"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1 Conformance Criteria"@en .
+
+origin:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ; cov:clauseTitle "Syntax Notation"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.2 Syntax Notation"@en .
+
+origin:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ; cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.3 Terminology"@en .
+
+origin:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ; cov:clauseTitle "Trust"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.1 Trust"@en .
+
+origin:Clause-3-1-1 a cov:Clause ;
+    cov:clauseNumber "3.1.1" ; cov:clauseTitle "Pitfalls"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.1.1 Pitfalls"@en .
+
+origin:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ; cov:clauseTitle "Origin"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2 Origin"@en .
+
+origin:Clause-3-2-1 a cov:Clause ;
+    cov:clauseNumber "3.2.1" ; cov:clauseTitle "Examples"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.1 Examples"@en .
+
+origin:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ; cov:clauseTitle "Authority"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.3 Authority"@en .
+
+origin:Clause-3-3-1 a cov:Clause ;
+    cov:clauseNumber "3.3.1" ; cov:clauseTitle "Pitfalls"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.3.1 Pitfalls"@en .
+
+origin:Clause-3-4-1 a cov:Clause ;
+    cov:clauseNumber "3.4.1" ; cov:clauseTitle "Object Access"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.4.1 Object Access"@en .
+
+origin:Clause-3-4-2 a cov:Clause ;
+    cov:clauseNumber "3.4.2" ; cov:clauseTitle "Network Access"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.4.2 Network Access"@en .
+
+origin:Clause-3-4-3 a cov:Clause ;
+    cov:clauseNumber "3.4.3" ; cov:clauseTitle "Pitfalls"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.4.3 Pitfalls"@en .
+
+origin:Clause-3-5 a cov:Clause ;
+    cov:clauseNumber "3.5" ; cov:clauseTitle "Conclusion"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.5 Conclusion"@en .
+
+origin:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Origin of a URI"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "4 Origin of a URI"@en .
+
+origin:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Comparing Origins"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "5 Comparing Origins"@en .
+
+origin:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6.1" ; cov:clauseTitle "Unicode Serialization of an Origin"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "6.1 Unicode Serialization of an Origin"@en .
+
+origin:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6.2" ; cov:clauseTitle "ASCII Serialization of an Origin"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "6.2 ASCII Serialization of an Origin"@en .
+
+origin:Clause-7-1 a cov:Clause ;
+    cov:clauseNumber "7.1" ; cov:clauseTitle "Syntax"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "7.1 Syntax"@en .
+
+origin:Clause-7-2 a cov:Clause ;
+    cov:clauseNumber "7.2" ; cov:clauseTitle "Semantics"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "7.2 Semantics"@en .
+
+origin:Clause-7-3 a cov:Clause ;
+    cov:clauseNumber "7.3" ; cov:clauseTitle "User Agent Requirements"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "7.3 User Agent Requirements"@en .
+
+origin:Clause-8-1 a cov:Clause ;
+    cov:clauseNumber "8.1" ; cov:clauseTitle "Reliance on DNS"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "8.1 Reliance on DNS"@en .
+
+origin:Clause-8-2 a cov:Clause ;
+    cov:clauseNumber "8.2" ; cov:clauseTitle "Divergent Units of Isolation"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "8.2 Divergent Units of Isolation"@en .
+
+origin:Clause-8-3 a cov:Clause ;
+    cov:clauseNumber "8.3" ; cov:clauseTitle "Ambient Authority"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "8.3 Ambient Authority"@en .
+
+origin:Clause-8-4 a cov:Clause ;
+    cov:clauseNumber "8.4" ; cov:clauseTitle "IDNA Dependency and Migration"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "8.4 IDNA Dependency and Migration"@en .
+
+origin:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ; cov:clauseTitle "IANA Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "9 IANA Considerations"@en .
+
+origin:Clause-10-1 a cov:Clause ;
+    cov:clauseNumber "10.1" ; cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "10.1 Normative References"@en .
+
+origin:Clause-10-2 a cov:Clause ;
+    cov:clauseNumber "10.2" ; cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "10.2 Informative References"@en .
